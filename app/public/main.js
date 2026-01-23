@@ -74,7 +74,6 @@ form.onsubmit = function (ev) {
             method: 'POST',
             body: JSON.stringify({
                 text: text,
-                completed: false,
             }),
             headers: {
                 'Content-type': 'application/json; charset=UTF-8',

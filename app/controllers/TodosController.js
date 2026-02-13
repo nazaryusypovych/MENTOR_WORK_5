@@ -6,8 +6,14 @@ class TodosController {
     async getTodos (req, res) {
         const search = req.query.s || ``;
         const page = req.query.page || 1;
-        const limit = req.query.limit || 2;
+        const limit = req.query.limit || 3;
         const offset = (page - 1) * limit;
+
+        const totalCount = await pool.query(`
+            SELECT COUNT(*)   
+            FROM todos 
+            WHERE text ILIKE $1
+        `, [`%${search}%`])
 
         const result = await pool.query(`
         SELECT *   
@@ -19,7 +25,16 @@ class TodosController {
         `,
 
             [`%${search}%`, limit, offset]);
-        res.json(result.rows);
+        // res.json(result.rows);
+        res.json(
+            {
+                list: result.rows,
+                meta:{
+                    total: totalCount.rows[0].count,
+                    perPage: limit
+                }
+            }
+        )
     }
 
 

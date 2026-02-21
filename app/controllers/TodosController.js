@@ -31,7 +31,8 @@ class TodosController {
                 list: result.rows,
                 meta:{
                     total: totalCount.rows[0].count,
-                    perPage: limit
+                    perPage: limit,
+                    page: page
                 }
             }
         )
